@@ -6,6 +6,11 @@ you move from a PC to a phone.
 
 *Deutsche Fassung: [mobile-app.md](mobile-app.md)*
 
+> **Not a finished project.** This was a test, deliberately left incomplete —
+> measured on a single device, with open questions in section 10. Questions
+> welcome [on Discord](https://discord.com/invite/sW4CYXz8QA).
+
+
 ## The device
 
 ```

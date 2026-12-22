@@ -9,6 +9,11 @@
 
 *English version: [findings.en.md](findings.en.md)*
 
+> **Kein fertiges Projekt.** Das hier war ein Test, bewusst nicht zu Ende
+> gebracht — an einem einzigen Gerät gemessen, mit offenen Punkten in
+> Abschnitt 10. Fragen gern [auf Discord](https://discord.com/invite/sW4CYXz8QA).
+
+
 ## 0. Kurzfassung
 
 **Gerät:** `OM6-XXXXXX` · BLE-Adresse `AA:BB:CC:DD:EE:FF` · Hersteller `DJI`
@@ -1086,10 +1091,21 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 
 ## 9. Dateien
 
-> **Hinweis zur Veröffentlichung:** Einige Laufzeitprotokolle sind hier nicht
-> enthalten. Sie führten Geräteadressen, Rechnerpfade und — im Fall der
-> Scan-Ausgaben — fremde Geräte aus der Nachbarschaft samt Adressen und
-> Signalstärke. Alle Adressen in den verbleibenden Dateien sind Platzhalter.
+> **Hinweis zur Veröffentlichung:** Das Repository enthält nicht alle Dateien,
+> die bei der Analyse entstanden sind.
+>
+> *Aus Datenschutzgründen entfernt:* die Laufzeitprotokolle und die
+> Scan-Ausgaben. Sie führten Geräteadressen, Rechnerpfade und — im Fall der
+> Scans — fremde Geräte aus der Nachbarschaft samt Adressen und Signalstärke.
+> Alle Adressen in den verbleibenden Dateien sind Platzhalter.
+>
+> *Der Übersicht halber entfernt:* die großen Rohmitschnitte
+> (`capture.log`, `orient_raw.tsv`, `sendtest_raw.tsv`) und die daraus
+> erzeugten Auswertungen (`analysis.txt`, `timeline.txt`,
+> `connect_output.txt`) samt der Skripte, die nur diese auswerten
+> (`analyze.py`, `timeline.py`). Die Ergebnisse stehen alle in diesem
+> Dokument. Erhalten blieb `guided_raw.tsv`, weil `control.py` damit die
+> Prüfsummen nachrechnet, und `hid_caps.txt` als Quelle der Usage-Tabelle.
 
 
 ### BLE / DUML
@@ -1126,20 +1142,19 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 
 | Datei | Inhalt |
 |---|---|
-| `capture.log` | Freier DUML-Mitschnitt, 3990 Frames |
 | `guided_raw.tsv` | Geführter DUML-Mitschnitt, 10 100 Frames, `zeit⇥schritt⇥hex` |
-| `guided.log` | Protokoll des geführten Laufs — *nicht veröffentlicht* |
 | `hid_caps.txt` | HID-Capabilities beider Collections |
-| `hid_capture.log` | HID-Reports, 35 Stück — *nicht veröffentlicht* |
-| `pair.log` | Pairing-Protokoll — *nicht veröffentlicht* |
-| `connect_output.txt` | Rohausgabe der GATT-Enumeration |
+| `capture.log` | Freier DUML-Mitschnitt, 3990 Frames — *nicht im Repository* |
+| `orient_raw.tsv`, `sendtest_raw.tsv` | Rohdaten weiterer Messungen — *nicht im Repository* |
+| `analysis.txt`, `timeline.txt`, `connect_output.txt` | Auswertungen — *nicht im Repository* |
+| `guided.log`, `hid_capture.log`, `pair.log` | Laufzeitprotokolle — *nicht veröffentlicht* |
 | `scan_output*.txt` | Rohausgabe der Scans — *nicht veröffentlicht*, enthielt fremde Geräte |
-| `analysis.txt`, `timeline.txt` | DUML-Auswertungen |
 
-Kein Skript sendet Kommandos an den Gimbal. Geschrieben wird nur in die
-CCCD-Descriptors beim Abonnieren und beim Pairing selbst. HID-Geräte werden
-zum Abfragen der Struktur mit `dwDesiredAccess=0` geöffnet, also ohne
-Lese- oder Schreibzugriff.
+Nur `sendtest.py` sendet Kommandos an den Gimbal, und `control.py` baut sie,
+ohne zu senden. Alle übrigen Skripte lesen ausschließlich mit; geschrieben
+wird dort nur in die CCCD-Descriptors beim Abonnieren und beim Pairing selbst.
+HID-Geräte werden zum Abfragen der Struktur mit `dwDesiredAccess=0` geöffnet,
+also ohne Lese- oder Schreibzugriff.
 
 ### Gelernt beim Bauen
 

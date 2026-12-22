@@ -1,6 +1,36 @@
+<div align="center">
+
 # DJI Osmo Mobile 6 — BLE Protocol
 
-**[Deutsch](#deutsch) · [English](#english)**
+**Das Bluetooth-Protokoll des Osmo Mobile 6, am eigenen Gerät ermittelt** — Joystick, Tasten, Zoomrad und Bewegungssteuerung
+
+**[Deutsch](#deutsch)** · [English](#english)
+
+**Lizenz: [MIT](LICENSE)**
+
+[![Fragen? Komm auf Discord](https://img.shields.io/badge/Discord-Fragen%20und%20Austausch-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/sW4CYXz8QA)
+
+</div>
+
+---
+
+> ### ⚠️ Kein fertiges Projekt
+>
+> Das hier war **ein Test** — ein Versuch, wie weit man dem Gimbal ohne
+> Herstellerunterlagen auf die Finger schauen kann. Es ist bewusst **nicht zu
+> Ende gebracht**: Vieles ist nur an einem einzigen Gerät gemessen, einige
+> Frames sind unentschlüsselt, `rawinput.py` wurde geschrieben, aber nie
+> ausgeführt, und ob irgendetwas davon auf einem zweiten OM 6 genauso
+> aussieht, ist ungeprüft.
+>
+> Was belegt ist, steht als belegt da; was vermutet ist, steht als Vermutung
+> da. Abschnitt 10 in `findings.md` listet, was offen blieb. Wer darauf
+> aufbaut, sollte selbst nachmessen.
+>
+> *This was **a test**, not a finished project — deliberately left incomplete.
+> Measured on a single device, several frames are undecoded, and nothing here
+> was verified against a second OM 6. Claims are marked as measured or as
+> assumed; section 10 of `findings.en.md` lists what stayed open.*
 
 ---
 
@@ -67,9 +97,9 @@ gekoppelt ist und deshalb keine Advertisements sendet.
 - **[mobile-app.md](mobile-app.md)** — Leitfaden für eine eigene App:
   Gerätesuche, Tastencodes für Android, Rahmenbau, Prüfsummen, Fallstricke
 
-Die Rohdaten (`*.tsv`, `capture.log`) liegen bei, damit sich die Dekodierung
-nachrechnen lässt. `python control.py` prüft die Prüfsummen gegen
-`guided_raw.tsv`.
+`guided_raw.tsv` liegt bei, damit sich die Dekodierung nachrechnen lässt:
+`python control.py` prüft die Prüfsummen gegen diese 10100 Frames. Die übrigen
+Rohmitschnitte sind nicht enthalten, ihre Ergebnisse stehen in `findings.md`.
 
 ### Grundlage
 
@@ -91,6 +121,8 @@ fremder Geräte sind nicht enthalten.
 Diese Arbeit entstand am eigenen Gerät zu Interoperabilitätszwecken. Keine
 Verbindung zu DJI, keine Billigung durch DJI. Benutzung auf eigene Gefahr:
 Befehle an `FFF5` bewegen echte Hardware.
+
+Fragen, oder willst du eine Beobachtung beisteuern? [Komm auf Discord](https://discord.com/invite/sW4CYXz8QA).
 
 ---
 
@@ -157,8 +189,9 @@ therefore not advertising.
 - **[mobile-app.en.md](mobile-app.en.md)** — guide for building your own app:
   device discovery, Android key codes, frame construction, checksums, pitfalls
 
-Raw data (`*.tsv`, `capture.log`) is included so the decoding can be checked.
-`python control.py` verifies the checksums against `guided_raw.tsv`.
+`guided_raw.tsv` is included so the decoding can be checked:
+`python control.py` verifies the checksums against those 10100 frames. The
+other raw captures are not included; their results are in `findings.en.md`.
 
 ### Built on
 
@@ -180,3 +213,5 @@ third-party devices are included.
 This work was done on my own device for interoperability purposes. Not
 affiliated with or endorsed by DJI. Use at your own risk: commands written to
 `FFF5` move real hardware.
+
+Questions or want to compare notes? [Join the Discord](https://discord.com/invite/sW4CYXz8QA).

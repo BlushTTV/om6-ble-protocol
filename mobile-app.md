@@ -4,6 +4,13 @@ Kurzfassung für eine eigene Android- oder iOS-App. Die Protokolldetails stehen
 vollständig in `findings.md`; hier steht nur, was beim Wechsel auf ein Handy
 anders wird.
 
+
+> **Kein fertiges Projekt.** Das hier war ein Test, bewusst nicht zu Ende
+> gebracht — an einem einzigen Gerät gemessen, mit offenen Punkten in
+> Abschnitt 10. Fragen gern [auf Discord](https://discord.com/invite/sW4CYXz8QA).
+
+*English version: [mobile-app.en.md](mobile-app.en.md)*
+
 ## Das Gerät
 
 ```

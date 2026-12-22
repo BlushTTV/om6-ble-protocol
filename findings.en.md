@@ -4,6 +4,11 @@ English version. The German [findings.md](findings.md) is the original and
 remains the fullest record, in particular for the step-by-step measurement
 logs. Every finding, number and table is reproduced here.
 
+
+> **Not a finished project.** This was a test, deliberately left incomplete —
+> measured on a single device, with open questions in section 10. Questions
+> welcome [on Discord](https://discord.com/invite/sW4CYXz8QA).
+
 **Device:** `OM6-XXXXXX` · BLE address `AA:BB:CC:DD:EE:FF` · manufacturer `DJI`
 
 ---
@@ -437,10 +442,20 @@ proof comes from the observation at the device alone.
 
 ## 9. Files
 
-> **Publication note:** some runtime logs are not included here. They carried
-> device addresses, machine paths and — in the case of the scan outputs —
-> third-party devices from the vicinity along with their addresses and signal
-> strength. Every address in the remaining files is a placeholder.
+> **Publication note:** the repository does not contain every file produced
+> during the analysis.
+>
+> *Removed for privacy:* the runtime logs and the scan outputs. They carried
+> device addresses, machine paths and — for the scans — third-party devices
+> from the vicinity along with their addresses and signal strength. Every
+> address in the remaining files is a placeholder.
+>
+> *Removed to keep things tidy:* the large raw captures (`capture.log`,
+> `orient_raw.tsv`, `sendtest_raw.tsv`), the evaluations derived from them
+> (`analysis.txt`, `timeline.txt`, `connect_output.txt`) and the scripts that
+> only process those (`analyze.py`, `timeline.py`). All the results are in this
+> document. `guided_raw.tsv` was kept because `control.py` recalculates the
+> checksums against it, and `hid_caps.txt` as the source of the usage table.
 
 ### BLE / DUML
 
@@ -449,7 +464,6 @@ proof comes from the observation at the device alone.
 | `scan.py` | raw BLE scan |
 | `connect.py` | GATT enumeration, read-only |
 | `listen.py` | capture DUML notifications |
-| `analyze.py`, `timeline.py` | evaluate a capture |
 | `guided.py` | guided per-input capture |
 | `orient.py` | two-phase capture, DUML and HID together |
 | `bleutil.py` | device discovery and connection resolution |
@@ -472,12 +486,12 @@ proof comes from the observation at the device alone.
 
 | File | Content |
 |---|---|
-| `capture.log` | 120 s free capture, 3990 frames |
+| `capture.log` | 120 s free capture, 3990 frames — *not in the repository* |
 | `guided_raw.tsv` | guided capture, 10100 frames |
-| `orient_raw.tsv` | orientation capture, DUML and HID |
-| `sendtest_raw.tsv` | the send attempt, with phase labels |
-| `analysis.txt`, `timeline.txt` | evaluations |
-| `connect_output.txt` | raw GATT enumeration |
+| `orient_raw.tsv` | orientation capture — *not in the repository* |
+| `sendtest_raw.tsv` | the send attempt — *not in the repository* |
+| `analysis.txt`, `timeline.txt` | evaluations — *not in the repository* |
+| `connect_output.txt` | raw GATT enumeration — *not in the repository* |
 | `hid_caps.txt` | HID descriptor of both collections |
 
 ### Lessons from building this
