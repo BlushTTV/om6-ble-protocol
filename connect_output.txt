@@ -1,0 +1,68 @@
+Suche Geraet AA:BB:CC:DD:EE:FF ...
+Gefunden: AA:BB:CC:DD:EE:FF  (OM6-XXXXXX)
+Verbinde (nur lesend, es wird nichts geschrieben) ...
+
+Verbunden. MTU = 247
+
+==============================================================================
+5 GATT-Service(s)
+
+SERVICE  00001800-0000-1000-8000-00805f9b34fb   [Generic Access]
+         (Generic Access Profile)
+  CHAR   00002a00-0000-1000-8000-00805f9b34fb
+         handle=0x0002  properties: read
+         beschreibung: Device Name
+         wert (10 B): 4F 4D 36 2D 32 30 4B 45 33 54  -> "OM6-XXXXXX"
+  CHAR   00002a01-0000-1000-8000-00805f9b34fb
+         handle=0x0004  properties: read
+         beschreibung: Appearance
+  CHAR   00002aa6-0000-1000-8000-00805f9b34fb
+         handle=0x0006  properties: read
+         beschreibung: Central Address Resolution
+  CHAR   00002ac9-0000-1000-8000-00805f9b34fb
+         handle=0x0008  properties: read
+         beschreibung: Resolvable Private Address Only
+------------------------------------------------------------------------------
+SERVICE  00001801-0000-1000-8000-00805f9b34fb   [Generic Attribute]
+         (Generic Attribute Profile)
+  CHAR   00002a05-0000-1000-8000-00805f9b34fb
+         handle=0x000B  properties: indicate
+         beschreibung: Service Changed
+    DESC 00002902-0000-1000-8000-00805f9b34fb  handle=0x000D  (Client Characteristic Configuration)
+------------------------------------------------------------------------------
+SERVICE  0000180a-0000-1000-8000-00805f9b34fb   [Device Information]
+         (Device Information)
+  CHAR   00002a29-0000-1000-8000-00805f9b34fb
+         handle=0x000F  properties: read
+         beschreibung: Manufacturer Name String
+         wert (3 B): 44 4A 49  -> "DJI"
+------------------------------------------------------------------------------
+SERVICE  0000fff0-0000-1000-8000-00805f9b34fb   [Vendor-Service (DJI: vermutlich DUML-Transport)]
+         (Vendor specific)
+  CHAR   0000fff4-0000-1000-8000-00805f9b34fb
+         handle=0x0021  properties: notify
+         beschreibung: Vendor specific
+    DESC 00002902-0000-1000-8000-00805f9b34fb  handle=0x0023  (Client Characteristic Configuration)
+  CHAR   0000fff5-0000-1000-8000-00805f9b34fb
+         handle=0x0024  properties: write, write-without-response
+         beschreibung: Vendor specific
+  CHAR   0000fff3-0000-1000-8000-00805f9b34fb
+         handle=0x0026  properties: notify, write
+         beschreibung: Vendor specific
+    DESC 00002902-0000-1000-8000-00805f9b34fb  handle=0x0028  (Client Characteristic Configuration)
+------------------------------------------------------------------------------
+SERVICE  0000ff60-0000-1000-8000-00805f9b34fb
+         (Vendor specific)
+         (keine Characteristics)
+------------------------------------------------------------------------------
+
+Kandidaten fuer eingehende Events (notify/indicate):
+  00002a05-0000-1000-8000-00805f9b34fb  (Service 00001801)  properties: indicate
+  0000fff4-0000-1000-8000-00805f9b34fb  (Service 0000fff0)  properties: notify
+  0000fff3-0000-1000-8000-00805f9b34fb  (Service 0000fff0)  properties: notify, write
+
+Kandidaten zum Senden von Kommandos (write / write-without-response):
+  0000fff5-0000-1000-8000-00805f9b34fb  (Service 0000fff0)  properties: write, write-without-response
+  0000fff3-0000-1000-8000-00805f9b34fb  (Service 0000fff0)  properties: notify, write
+
+Verbindung getrennt. Am Geraet wurde nichts veraendert.

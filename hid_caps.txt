@@ -1,0 +1,30 @@
+======================================================================
+\\?\hid#{00001812-0000-1000-8000-00805f9b34fb}_aabbccddeeff&col01#c&00000000&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  VID 0x0000  PID 0x0000  Version 0x0000
+  Top-Level: Consumer / Consumer Control
+  Reportlaengen: Input 2 B, Output 0 B, Feature 0 B
+  8 Button-Caps (Input):
+    ReportID   1  Consumer           Play/Pause
+    ReportID   1  Consumer           0xB200
+    ReportID   1  Consumer           0x00A0
+    ReportID   1  Consumer           0x0082
+    ReportID   1  Consumer           Volume Decrement
+    ReportID   1  Consumer           Volume Increment
+    ReportID   1  Consumer           AC Zoom In
+    ReportID   1  Consumer           AC Zoom Out
+
+======================================================================
+\\?\hid#{00001812-0000-1000-8000-00805f9b34fb}_aabbccddeeff&col02#c&00000000&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  VID 0x0000  PID 0x0000  Version 0x0000
+  Top-Level: Consumer / Consumer Control
+  Reportlaengen: Input 2 B, Output 0 B, Feature 0 B
+  8 Button-Caps (Input):
+    ReportID   2  Consumer           Play/Pause
+    ReportID   2  Consumer           0xB200
+    ReportID   2  Consumer           0x00A0
+    ReportID   2  Consumer           0x0082
+    ReportID   2  Consumer           Volume Decrement
+    ReportID   2  Consumer           Volume Increment
+    ReportID   2  Consumer           AC Zoom In
+    ReportID   2  Consumer           AC Zoom Out
+

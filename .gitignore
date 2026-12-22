@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Enthaelt die MAC-Adresse des eigenen Gimbals
+known_devices.json
+
+# Laufzeitprotokolle: eigene Adresse, Pfade, Zeitstempel
+*.log
+!capture.log
+gui.log
