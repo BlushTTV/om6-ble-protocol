@@ -11,7 +11,7 @@ Name     OM6-XXXXXX
 Adresse  AA:BB:CC:DD:EE:FF        (auf iOS nicht sichtbar, siehe unten)
 Service  0000FFF0-0000-1000-8000-00805F9B34FB
   FFF4   Notify  -> hier kommt alles rein
-  FFF5   Write   -> Kommandos (in diesem Projekt nie benutzt)
+  FFF5   Write   -> Kommandos (Bewegung hier verifiziert)
   FFF3   Notify + Write, meldet sich nie von selbst
 ```
 
@@ -128,8 +128,8 @@ Nützlich, weil es eine echte Android-App ist, die genau diesen Weg geht:
   Hintergrund.
 - **CRC**: Dieses Projekt nennt crc8 mit Startwert `0x77` (Polynom `0x8C`) und
   crc16 mit Startwert `0x3692` (Polynom `0x8408`). `om-research` nennt für
-  crc16 `0xdf0c`. Die Werte widersprechen sich; für reines Mitlesen ist das
-  egal, vor dem ersten Senden wäre es zu klären.
+  crc16 `0xdf0c`. **Geklärt:** Die Werte aus `om7-tracker` stimmen, geprüft an
+  10100 empfangenen Frames (alle gültig); `0xdf0c` passt nicht.
 
 ## Den Gimbal finden — niemals die Adresse einprogrammieren
 
@@ -296,10 +296,15 @@ oder Schrittzahl liefert das Rad nicht — trotz endloser Mechanik.
   `retrievePeripherals(withIdentifiers:)` bzw. `retrieveConnectedPeripherals`.
   **Ohne diesen Weg findet die App ein eingeschaltetes Gerät nie.**
 
-## Was in dieser Sitzung bewusst nicht gemacht wurde
+## Wie das Protokoll erarbeitet wurde
 
-Es wurde **nie etwas an den Gimbal gesendet** — kein einziger Schreibzugriff
-auf `FFF5` oder `FFF3`. Alle Erkenntnisse stammen aus reinem Mitlesen. Für
-echte Fernsteuerung (Gimbal bewegen, Modus wechseln) fehlt daher noch jede
-Messung; das Referenzprojekt `alkersan/om-research` hat Kommandos für OM2–4,
-deren Gültigkeit für den OM6 ungeprüft ist.
+Die Dekodierung entstand durch reines **Mitlesen** — über die gesamte Analyse
+wurde nichts an den Gimbal gesendet. Erst nachdem Rahmenbau und beide
+Prüfsummen an 10100 empfangenen Frames nachgerechnet waren, wurde der erste
+Schreibzugriff auf `FFF5` gewagt. Das ist die empfehlenswerte Reihenfolge:
+Ein falsches CRC verwirft der Gimbal stillschweigend, und man sucht den Fehler
+dann an der falschen Stelle.
+
+Was noch fehlt: Modus wechseln, Nachführmodi, Lageabfrage. Das
+Referenzprojekt `alkersan/om-research` hat weitere Kommandos für OM 2–4,
+deren Gültigkeit für den OM 6 ungeprüft ist.

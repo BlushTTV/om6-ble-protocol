@@ -7,6 +7,8 @@
 
 ---
 
+*English version: [findings.en.md](findings.en.md)*
+
 ## 0. Kurzfassung
 
 **Gerät:** `OM6-XXXXXX` · BLE-Adresse `AA:BB:CC:DD:EE:FF` · Hersteller `DJI`
@@ -19,8 +21,10 @@ Die Bedienelemente verteilen sich auf **zwei getrennte Transportwege**:
 | Joystick vertikal | DUML `FFF4` | `0x04`/`0x57`, Byte 2–3 | int16 LE, −660 (unten) … +660 (oben) |
 | M-Taste | DUML `FFF4` | `0x04`/`0x57`, Byte 4 Bit 1 | Flanke, `0x03` |
 | Trigger (hinten) | DUML `FFF4` | `0x04`/`0x57`, Byte 4 Bit 4 | Flanke, `0x11` |
-| Zoomrad hoch | HID col02 | Report `02 40`, Bit 6 | AC Zoom In, diskrete Impulse |
-| Zoomrad runter | HID col02 | Report `02 80`, Bit 7 | AC Zoom Out, diskrete Impulse |
+| Zoomrad hoch | HID col02 | Report `02 40`, Bit 6 | AC Zoom In, Dauersignal ~67/s (siehe Korrektur in Abschnitt 8) |
+| Zoomrad runter | HID col02 | Report `02 80`, Bit 7 | AC Zoom Out, Dauersignal ~67/s |
+| Zoomrad drücken | DUML `FFF4` | `0x04`/`0x69` | Burst von 3 Frames, entprellen |
+| Ausrichtung | DUML `FFF4` | `0x04`/`0x27`, Byte 2 | `0x00` quer, `0x10` hoch |
 | Shutter (rote Taste) | HID col02 | Report `02 20`, Bit 5 | Volume Increment |
 | Akku | DUML `FFF4` | `0x05`/`0x06` | `payload[0]` = Prozent, `payload[39]` = lädt |
 
@@ -62,15 +66,23 @@ Rückgängig mit `python pair.py AA:BB:CC:DD:EE:FF --unpair`.
 ### Schnellstart
 
 ```powershell
-python scan.py 15                            # Gerät finden
-python connect.py AA:BB:CC:DD:EE:FF          # GATT ansehen
-python listen.py AA:BB:CC:DD:EE:FF 120       # DUML mitschneiden
-python guided.py AA:BB:CC:DD:EE:FF 10        # geführt zuordnen
-python pair.py AA:BB:CC:DD:EE:FF             # koppeln für HID
-python hidwin.py aabbccddeeff                # HID-Struktur ansehen
-python hidlisten.py                          # HID-Reports mitlesen
-python om6.py AA:BB:CC:DD:EE:FF              # alles zusammen, Event-Strom
-python gui.py AA:BB:CC:DD:EE:FF              # dasselbe mit GUI
+python bleutil.py                 # Gerät suchen (ohne Adresse)
+python om6.py                     # alles zusammen, Event-Strom
+python gui.py                     # dasselbe mit Oberfläche und Steuerung
+python control.py                 # Prüfsummen nachrechnen, nichts senden
+```
+
+Die Adresse ist überall optional — ohne sie wird gesucht. Die
+Einzelwerkzeuge aus der Analyse:
+
+```powershell
+python scan.py 15                 # roher Scan
+python connect.py                 # GATT ansehen
+python listen.py '' 120           # DUML mitschneiden
+python guided.py '' 10            # geführt zuordnen
+python pair.py <Adresse>          # koppeln für HID (Adresse nötig)
+python hidwin.py                  # HID-Struktur ansehen
+python hidlisten.py               # HID-Reports mitlesen
 ```
 
 ---

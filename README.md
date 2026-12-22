@@ -1,19 +1,21 @@
-# DJI Osmo Mobile 6 — BLE-Protokoll
+# DJI Osmo Mobile 6 — BLE Protocol
+
+**[Deutsch](#deutsch) · [English](#english)**
+
+---
+
+<a name="deutsch"></a>
+
+## Deutsch
 
 Dokumentation des Bluetooth-LE-Protokolls des DJI Osmo Mobile 6, erarbeitet
 durch Mitschnitt und Analyse am eigenen Gerät. Ziel ist Interoperabilität:
 eigene Anwendungen sollen Joystick, Tasten und Zoomrad auswerten und den
 Gimbal bewegen können.
 
-*English summary: Reverse-engineered BLE protocol of the DJI Osmo Mobile 6
-gimbal — joystick, buttons, zoom wheel, orientation, battery, and verified
-motion control over DUML. Documentation is in German; the code and the
-protocol tables are self-explanatory. See `mobile-app.md` for an
-implementation guide.*
+### Was dabei herauskam
 
-## Was dabei herauskam
-
-Der OM 6 benutzt **zwei** Kanäle gleichzeitig. Das ist der zentrale Befund:
+Der OM 6 benutzt **zwei Kanäle gleichzeitig**. Das ist der zentrale Befund:
 Wer nur einen auswertet, bekommt nie alle Bedienelemente.
 
 | Bedienelement | Kanal | Kodierung |
@@ -30,28 +32,22 @@ Wer nur einen auswertet, bekommt nie alle Bedienelemente.
 Auslöser und Zoomrad kommen **nicht** über DUML, sondern als HID-over-GATT
 (`0x1812`). Das setzt eine Kopplung voraus.
 
-### Steuern
+**Steuern:** Bewegung über `0x04/0x0C` an `FFF5`, am eigenen OM 6 verifiziert —
+der Gimbal dreht sich. Vorzeichen: **positives yaw dreht nach links.**
 
-Bewegung über `0x04/0x0C` an `FFF5`, am eigenen OM 6 verifiziert — der Gimbal
-dreht sich. Vorzeichen: **positives yaw dreht nach links.**
-
-### Prüfsummen
-
-Ohne korrekte Prüfsummen verwirft der Gimbal jeden Befehl, stillschweigend.
-Beide gegen 10100 empfangene Frames geprüft, alle gültig:
+**Prüfsummen:** Ohne korrekte Prüfsummen verwirft der Gimbal jeden Befehl,
+stillschweigend. Beide gegen 10100 empfangene Frames geprüft, alle gültig:
 
 | | Polynom | Startwert | Bereich |
 |---|---|---|---|
 | CRC-8 | `0x8C` reflektiert | `0x77` | Byte 0–2, Ergebnis in Byte 3 |
 | CRC-16 | `0x8408` reflektiert | `0x3692` | alles außer den letzten 2 Byte, LE |
 
-### Was der Gimbal nicht tut
+**Was der Gimbal nicht tut:** Er meldet seine Lage nicht zurück. Obwohl er sich
+auf Befehl nachweislich dreht, ändert sich auf `FFF4` kein Winkelfeld. Eine App
+kann steuern, aber nicht auslesen, wo der Gimbal steht.
 
-Er **meldet seine Lage nicht zurück**. Obwohl er sich auf Befehl nachweislich
-dreht, ändert sich auf `FFF4` kein Winkelfeld. Eine App kann steuern, aber
-nicht auslesen, wo der Gimbal steht.
-
-## Loslegen
+### Loslegen
 
 ```
 pip install bleak
@@ -60,11 +56,11 @@ python om6.py          # Ereignisse im Klartext
 python gui.py          # Oberflaeche mit Live-Anzeige und Steuerung
 ```
 
-Keine Adresse nötig — die Geräte­suche erkennt den Gimbal an Name, Service-UUID
+Keine Adresse nötig — die Gerätesuche erkennt den Gimbal an Name, Service-UUID
 `0xFFF0` und Hersteller-Kennung `0x08AA`, und findet ihn auch dann, wenn er
 gekoppelt ist und deshalb keine Advertisements sendet.
 
-## Unterlagen
+### Unterlagen
 
 - **[findings.md](findings.md)** — die vollständige Analyse: Scan, GATT,
   Mitschnitte, Dekodierung, Messprotokolle, offene Punkte
@@ -75,7 +71,7 @@ Die Rohdaten (`*.tsv`, `capture.log`) liegen bei, damit sich die Dekodierung
 nachrechnen lässt. `python control.py` prüft die Prüfsummen gegen
 `guided_raw.tsv`.
 
-## Grundlage
+### Grundlage
 
 - [`alkersan/om-research`](https://github.com/alkersan/om-research) — DUML über
   BLE, getestet auf OM 2–4. Lieferte Rahmenformat und Vendor-Service.
@@ -86,7 +82,7 @@ nachrechnen lässt. `python control.py` prüft die Prüfsummen gegen
 Abweichungen zu beiden sind in `findings.md` vermerkt — unter anderem stimmt
 die von `om-research` genannte CRC-16-Initialisierung `0xdf0c` nicht.
 
-## Hinweise
+### Hinweise
 
 Alle Geräteadressen in diesem Repository sind Platzhalter
 (`AA:BB:CC:DD:EE:FF`), ebenso das Namenssuffix (`OM6-XXXXXX`). Mitschnitte
@@ -95,3 +91,92 @@ fremder Geräte sind nicht enthalten.
 Diese Arbeit entstand am eigenen Gerät zu Interoperabilitätszwecken. Keine
 Verbindung zu DJI, keine Billigung durch DJI. Benutzung auf eigene Gefahr:
 Befehle an `FFF5` bewegen echte Hardware.
+
+---
+
+<a name="english"></a>
+
+## English
+
+Documentation of the Bluetooth LE protocol of the DJI Osmo Mobile 6, worked out
+by capturing and analysing traffic from my own device. The goal is
+interoperability: letting your own applications read the joystick, buttons and
+zoom wheel, and move the gimbal.
+
+### What came out of it
+
+The OM 6 uses **two channels at the same time**. That is the central finding:
+read only one and you will never get all the controls.
+
+| Control | Channel | Encoding |
+|---|---|---|
+| Joystick, both axes | DUML `0x04/0x57`, bytes 0–3 | int16, ±660 = full deflection |
+| M button | DUML, flag bit 1 | edge |
+| Trigger (rear) | DUML, flag bit 4 | edge |
+| Zoom wheel press | DUML `0x04/0x69` | burst, needs debouncing |
+| Orientation portrait/landscape | DUML `0x04/0x27`, byte 2 | `0x00` landscape, `0x10` portrait |
+| Battery | DUML `0x05/0x06` | percent + charging |
+| **Shutter (red button)** | **HID**, bit 5 | usage `0x00E9` |
+| **Zoom wheel rotation** | **HID**, bits 6/7 | usage `0x022D` / `0x022E` |
+
+Shutter and zoom wheel do **not** arrive over DUML but as HID-over-GATT
+(`0x1812`). That requires bonding.
+
+**Control:** motion via `0x04/0x0C` written to `FFF5`, verified on my own
+OM 6 — the gimbal moves. Sign convention: **positive yaw turns left.**
+
+**Checksums:** without correct checksums the gimbal discards every command,
+silently. Both verified against 10100 received frames, all valid:
+
+| | Polynomial | Init | Range |
+|---|---|---|---|
+| CRC-8 | `0x8C` reflected | `0x77` | bytes 0–2, result in byte 3 |
+| CRC-16 | `0x8408` reflected | `0x3692` | everything but the last 2 bytes, LE |
+
+**What the gimbal does not do:** it does not report its attitude. Although it
+demonstrably rotates on command, no angle field on `FFF4` changes. An app can
+steer it but cannot read back where it is pointing.
+
+### Getting started
+
+```
+pip install bleak
+python bleutil.py      # find the gimbal, nothing else
+python om6.py          # decoded events as plain text
+python gui.py          # window with live readout and control
+```
+
+No address needed — discovery recognises the gimbal by name, service UUID
+`0xFFF0` and manufacturer ID `0x08AA`, and still finds it when it is bonded and
+therefore not advertising.
+
+### Documents
+
+- **[findings.en.md](findings.en.md)** — the full analysis: scan, GATT,
+  captures, decoding, measurement logs, open questions
+- **[mobile-app.en.md](mobile-app.en.md)** — guide for building your own app:
+  device discovery, Android key codes, frame construction, checksums, pitfalls
+
+Raw data (`*.tsv`, `capture.log`) is included so the decoding can be checked.
+`python control.py` verifies the checksums against `guided_raw.tsv`.
+
+### Built on
+
+- [`alkersan/om-research`](https://github.com/alkersan/om-research) — DUML over
+  BLE, tested on OM 2–4. Supplied the frame format and the vendor service.
+- [`lochan28/om7-tracker`](https://github.com/lochan28/om7-tracker) (MIT) —
+  Osmo Mobile 7 on Android. Supplied the speed command and the checksum init
+  values, which are confirmed here.
+
+Divergences from both are noted in `findings.en.md` — among them that the
+CRC-16 initialisation `0xdf0c` given by `om-research` does not hold.
+
+### Notes
+
+Every device address in this repository is a placeholder
+(`AA:BB:CC:DD:EE:FF`), as is the name suffix (`OM6-XXXXXX`). No captures of
+third-party devices are included.
+
+This work was done on my own device for interoperability purposes. Not
+affiliated with or endorsed by DJI. Use at your own risk: commands written to
+`FFF5` move real hardware.
