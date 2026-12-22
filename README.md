@@ -91,6 +91,23 @@ Keine Adresse nötig — die Gerätesuche erkennt den Gimbal an Name, Service-UU
 `0xFFF0` und Hersteller-Kennung `0x08AA`, und findet ihn auch dann, wenn er
 gekoppelt ist und deshalb keine Advertisements sendet.
 
+**Ohne Gimbal reinschauen:**
+
+```
+python gui.py --demo
+```
+
+Spielt einen echten Mitschnitt ab, rund 55 Sekunden: Akku, Ausrichtung,
+Zoomrad, Auslöser, M-Taste, Trigger und zum Schluss der Joystick in alle vier
+Richtungen. Die Schrittnamen der damaligen Messung stehen dabei in der
+Kopfzeile.
+
+Was dabei echt ist: der **DUML-Teil** kommt Frame für Frame aus
+`guided_raw.tsv` und läuft durch denselben Dekoder wie am Gerät. Die
+**Zoomrad- und Auslöser-Ereignisse sind nachgestellt** — sie stehen nicht in
+der Datei, denn genau das ist der Kernbefund: Auf `FFF4` kommen sie nicht an.
+Die Demo sagt das an der betreffenden Stelle im Protokoll auch an.
+
 ### Unterlagen
 
 - **[findings.md](findings.md)** — die vollständige Analyse: Scan, GATT,
@@ -134,6 +151,7 @@ und macht mit dem DUML-Teil weiter — es stürzt nicht ab.
 | `hidwin.py` | HID-Zugriff über SetupAPI und `hid.dll` |
 | `control.py` | baut Befehle, rechnet die Prüfsummen nach |
 | `gui.py` | Oberfläche mit Live-Anzeige und Steuerung |
+| `demo.py` | spielt den Mitschnitt ab, für `gui.py --demo` |
 | `pair.py` | koppeln und entkoppeln — nötig fürs Zoomrad |
 | `hidparse.py` | Report-Deskriptor dekodieren, von `pair.py` gebraucht |
 | `connect.py` | GATT ansehen — erster Schritt bei einem anderen Modell |
@@ -227,6 +245,22 @@ No address needed — discovery recognises the gimbal by name, service UUID
 `0xFFF0` and manufacturer ID `0x08AA`, and still finds it when it is bonded and
 therefore not advertising.
 
+**Take a look without a gimbal:**
+
+```
+python gui.py --demo
+```
+
+Replays a real capture, about 55 seconds: battery, orientation, zoom wheel,
+shutter, M button, trigger, and finally the joystick in all four directions.
+The step labels of the original measurement appear in the header.
+
+What is real: the **DUML half** comes frame by frame from `guided_raw.tsv` and
+runs through the same decoder as on the device. The **zoom wheel and shutter
+events are reconstructed** — they are not in that file, because that is exactly
+the central finding: they never arrive on `FFF4`. The demo says so in its log
+at the point where it matters.
+
 ### Documents
 
 - **[findings.en.md](findings.en.md)** — the full analysis: scan, GATT,
@@ -270,6 +304,7 @@ available" and carries on with the DUML half — it does not crash.
 | `hidwin.py` | HID access via SetupAPI and `hid.dll` |
 | `control.py` | builds commands, recalculates the checksums |
 | `gui.py` | window with live readout and control |
+| `demo.py` | replays the capture, for `gui.py --demo` |
 | `pair.py` | bond and unbond — required for the zoom wheel |
 | `hidparse.py` | decodes the report descriptor, used by `pair.py` |
 | `connect.py` | inspect GATT — first step on a different model |

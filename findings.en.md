@@ -474,6 +474,7 @@ proof comes from the observation at the device alone.
 | `control.py` | build commands, verify checksums |
 | `sendtest.py` | the first send attempt (writes to the gimbal) |
 | `om6.py` | reference implementation, both transports unified |
+| `demo.py` | replays `guided_raw.tsv` so the window shows something without a gimbal. DUML real, HID reconstructed. |
 | `gui.py` | window with live readout and control |
 
 ### HID / Windows

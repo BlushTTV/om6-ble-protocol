@@ -1128,7 +1128,8 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 | **`sendtest_raw.tsv`** | **Rohdaten dieses Versuchs (Zeit, Phase, Frame).** |
 | **`known_devices.json`** | **Merkt sich gefundene Geräte, damit ein gekoppelter Gimbal auch ohne Advertisement erreichbar bleibt. Wird automatisch angelegt.** |
 | **`bleutil.py`** | **Findet das Gerät auch ohne Advertisement — nötig, sobald es gekoppelt ist.** |
-| **`gui.py`** | **Kleine Tkinter-GUI: Joystick als Punkt im Kreuz, Tasten leuchten auf, Zoom-Impulse, Akku, Ereignisprotokoll.** |
+| **`gui.py`** | **Kleine Tkinter-GUI: Joystick als Punkt im Kreuz, Tasten leuchten auf, Zoomrad, Ausrichtung, Akku, Ereignisprotokoll, Steuerfläche. `--demo` spielt ohne Gimbal ab.** |
+| **`demo.py`** | **Spielt `guided_raw.tsv` ab, damit die Oberfläche auch ohne Gimbal etwas zeigt. DUML echt und durch denselben Dekoder, HID nachgestellt und als solches angesagt.** |
 
 ### HID / Windows
 

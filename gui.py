@@ -48,7 +48,11 @@ PAD = 12
 
 
 class App:
-    def __init__(self, root: tk.Tk, address: str | None = None) -> None:
+    def __init__(self, root: tk.Tk, address: str | None = None,
+                 demo_mode: bool = False) -> None:
+        # Demo: spielt einen Mitschnitt ab, ohne Geraet. Senden ist dann
+        # ausgeschlossen, es gibt ja nichts zu senden.
+        self.demo_mode = demo_mode
         self.root = root
         self.address = address
         self.queue: queue.Queue = queue.Queue()
@@ -113,7 +117,10 @@ class App:
         self.lbl_state = tk.Label(head, text=self.state_text, bg=BG, fg=WARN,
                                   font=self.f_big, anchor="w")
         self.lbl_state.pack(side="left")
-        self.lbl_addr = tk.Label(head, text=self.address or "suche ...",
+        self.lbl_addr = tk.Label(head,
+                                 text="DEMO — aufgezeichnete Daten"
+                                 if self.demo_mode
+                                 else (self.address or "suche ..."),
                                  bg=BG, fg=DIM,
                                  font=self.f_mono, anchor="e")
         self.lbl_addr.pack(side="right")
@@ -234,6 +241,10 @@ class App:
                  font=self.f_small).pack(pady=(0, 8))
 
     def _toggle_send(self) -> None:
+        if self.demo_mode:
+            self.lbl_ctl.configure(text="Demo-Modus — kein Geraet zum Senden",
+                                   fg=WARN)
+            return
         if not self.send_on and (self.om6 is None or not self.connected):
             self.lbl_ctl.configure(text="nicht verbunden", fg=WARN)
             return
@@ -311,6 +322,15 @@ class App:
     def _start_worker(self) -> None:
         def run() -> None:
             async def pump() -> None:
+                if self.demo_mode:
+                    import demo
+                    # Die Demo speist HID-Ereignisse ein, also gilt der
+                    # HID-Kanal als vorhanden - sonst zeigt der
+                    # Shutter-Zaehler einen Strich.
+                    self.hid_ok = True
+                    async for ev in demo.events():
+                        self.queue.put(ev)
+                    return
                 while True:
                     dev = OM6(self.address, allow_send=self.send_on)
                     self.om6 = dev
@@ -389,10 +409,15 @@ class App:
             elif ev.name == "disconnected":
                 self.state_text = "Verbindung verloren"
                 self.lbl_state.configure(fg=WARN)
+            elif ev.name == "step":
+                # Demo: Name des gerade abgespielten Messschritts
+                self.state_text = str(ev.value).replace("Schritt: ", "")
+                self.lbl_state.configure(fg=ACCENT)
             elif ev.name == "hid":
                 self.hid_ok = "offen" in str(ev.value)
             # Bei Geraetesuche steht die Adresse erst nach dem Fund fest.
-            if self.om6 is not None and getattr(self.om6, "address", None):
+            if (not self.demo_mode and self.om6 is not None
+                    and getattr(self.om6, "address", None)):
                 if self.address != self.om6.address:
                     self.address = self.om6.address
                     self.lbl_addr.configure(text=self.address)
@@ -572,9 +597,10 @@ class App:
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     address = args[0] if args else DEFAULT_ADDRESS
+    demo_mode = "--demo" in sys.argv
     root = tk.Tk()
-    app = App(root, address)
-    if "--steuern" in sys.argv:
+    app = App(root, address, demo_mode=demo_mode)
+    if "--steuern" in sys.argv and not demo_mode:
         app._toggle_send()
     root.mainloop()
 
