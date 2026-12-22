@@ -2,9 +2,11 @@ __pycache__/
 *.pyc
 
 # Enthaelt die MAC-Adresse des eigenen Gimbals
+# Holds the MAC address of your own gimbal
 known_devices.json
 
-# Laufzeitprotokolle: eigene Adresse, Pfade, Zeitstempel
+# Laufzeitprotokolle: Geraeteadresse, Pfade, Zeitstempel
+# Runtime logs: device address, paths, timestamps
 *.log
-!capture.log
-gui.log
+*.tsv
+!guided_raw.tsv

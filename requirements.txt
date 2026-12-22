@@ -1,0 +1,10 @@
+# Nur eine echte Abhaengigkeit. Alles andere ist Standardbibliothek.
+# Only one real dependency; everything else is the standard library.
+bleak>=1.0
+
+# Getestet mit / tested with: bleak 3.1.0, Python 3.13 auf Windows 11
+#
+# gui.py braucht zusaetzlich Tkinter. Unter Windows und macOS ist das bei
+# Python dabei, unter Linux oft ein eigenes Paket (python3-tk).
+# gui.py also needs Tkinter: bundled with Python on Windows and macOS,
+# often a separate package on Linux (python3-tk).

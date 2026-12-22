@@ -102,6 +102,29 @@ gekoppelt ist und deshalb keine Advertisements sendet.
 `python control.py` prüft die Prüfsummen gegen diese 10100 Frames. Die übrigen
 Rohmitschnitte sind nicht enthalten, ihre Ergebnisse stehen in `findings.md`.
 
+### Voraussetzungen
+
+```
+pip install -r requirements.txt     # nur bleak
+```
+
+Entwickelt und gemessen unter **Windows 11** mit Python 3.13. Was auf anderen
+Systemen davon funktioniert:
+
+| | Windows | Linux / macOS |
+|---|---|---|
+| DUML über `FFF4` — Joystick, M, Trigger, Raddruck, Ausrichtung, Akku | ja | **ja** |
+| Steuern über `FFF5` | ja | **ja** |
+| HID — Zoomrad drehen, rote Taste | ja | **nein** |
+| Koppeln mit `pair.py` | ja | nein |
+
+Der DUML-Teil ist reines [bleak](https://github.com/hbldh/bleak) und damit
+plattformunabhängig. Der HID-Teil nicht: `hidwin.py` greift über SetupAPI und
+`hid.dll` auf Windows-Interna zu. `om6.py` meldet dann „HID nicht verfügbar"
+und macht mit dem DUML-Teil weiter — es stürzt nicht ab.
+
+`gui.py` braucht zusätzlich Tkinter (unter Linux oft `python3-tk`).
+
 ### Die Dateien
 
 | Datei | Wofür |
@@ -116,6 +139,7 @@ Rohmitschnitte sind nicht enthalten, ihre Ergebnisse stehen in `findings.md`.
 | `connect.py` | GATT ansehen — erster Schritt bei einem anderen Modell |
 | `listen.py` | eigenen Rohmitschnitt aufzeichnen |
 | `sendtest.py` | prüfen, ob Senden am eigenen Gerät wirkt — **schreibt** |
+| `requirements.txt` | die eine Abhängigkeit |
 | `guided_raw.tsv` | 10100 Frames, Beleg für die Prüfsummen |
 | `hid_caps.txt` | HID-Deskriptor beider Collections |
 
@@ -214,6 +238,29 @@ therefore not advertising.
 `python control.py` verifies the checksums against those 10100 frames. The
 other raw captures are not included; their results are in `findings.en.md`.
 
+### Requirements
+
+```
+pip install -r requirements.txt     # just bleak
+```
+
+Developed and measured on **Windows 11** with Python 3.13. What works
+elsewhere:
+
+| | Windows | Linux / macOS |
+|---|---|---|
+| DUML over `FFF4` — joystick, M, trigger, wheel press, orientation, battery | yes | **yes** |
+| Control over `FFF5` | yes | **yes** |
+| HID — zoom wheel rotation, red button | yes | **no** |
+| Bonding via `pair.py` | yes | no |
+
+The DUML half is plain [bleak](https://github.com/hbldh/bleak) and therefore
+platform-independent. The HID half is not: `hidwin.py` reaches into Windows
+internals through SetupAPI and `hid.dll`. `om6.py` then reports "HID not
+available" and carries on with the DUML half — it does not crash.
+
+`gui.py` additionally needs Tkinter (often `python3-tk` on Linux).
+
 ### The files
 
 | File | Purpose |
@@ -228,6 +275,7 @@ other raw captures are not included; their results are in `findings.en.md`.
 | `connect.py` | inspect GATT — first step on a different model |
 | `listen.py` | record your own raw capture |
 | `sendtest.py` | check whether sending works on your unit — **writes** |
+| `requirements.txt` | the single dependency |
 | `guided_raw.tsv` | 10100 frames, the evidence for the checksums |
 | `hid_caps.txt` | HID descriptor of both collections |
 
