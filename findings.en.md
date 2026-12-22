@@ -450,7 +450,14 @@ proof comes from the observation at the device alone.
 > from the vicinity along with their addresses and signal strength. Every
 > address in the remaining files is a placeholder.
 >
-> *Removed to keep things tidy:* the large raw captures (`capture.log`,
+> *Removed to keep things tidy:* the measurement and one-off tools
+> `scan.py` (superseded by `bleutil.py`), `guided.py` and `orient.py`
+> (click-through measurement runs), `hidlisten.py` (superseded by `om6.py`)
+> and `rawinput.py`, which was never executed. Where those scripts are
+> mentioned in the text below, they describe **how** something was measured —
+> the record stays followable without the tools themselves.
+>
+> Also removed: the large raw captures (`capture.log`,
 > `orient_raw.tsv`, `sendtest_raw.tsv`), the evaluations derived from them
 > (`analysis.txt`, `timeline.txt`, `connect_output.txt`) and the scripts that
 > only process those (`analyze.py`, `timeline.py`). All the results are in this
@@ -461,11 +468,8 @@ proof comes from the observation at the device alone.
 
 | File | Purpose |
 |---|---|
-| `scan.py` | raw BLE scan |
 | `connect.py` | GATT enumeration, read-only |
 | `listen.py` | capture DUML notifications |
-| `guided.py` | guided per-input capture |
-| `orient.py` | two-phase capture, DUML and HID together |
 | `bleutil.py` | device discovery and connection resolution |
 | `control.py` | build commands, verify checksums |
 | `sendtest.py` | the first send attempt (writes to the gimbal) |
@@ -479,8 +483,6 @@ proof comes from the observation at the device alone.
 | `pair.py` | bond, check, unbond |
 | `hidwin.py` | HID structure via SetupAPI and `hid.dll` |
 | `hidparse.py` | parse the report descriptor |
-| `hidlisten.py` | read HID reports |
-| `rawinput.py` | RawInput with `RIDEV_NOLEGACY` — **written, never tested** |
 
 ### Data
 
@@ -512,7 +514,9 @@ proof comes from the observation at the device alone.
 
 ## 10. Open questions
 
-- Suppressing the Windows side effect (`rawinput.py` is untested).
+- Suppressing the Windows side effect while bonded. An attempt using
+  RawInput with `RIDEV_NOLEGACY` was written but never run, and is not
+  included.
 - Undecoded frames: `0x04/0x1C` beyond byte 0, `0x04/0x38`, `0x00/0xF1`,
   `0x04/0x05` (49 bytes), `0x04/0x6F`, `0x04/0x10`, `0x04/0x50`.
 - Flag combinations `0x61` and `0x71`, one frame each.

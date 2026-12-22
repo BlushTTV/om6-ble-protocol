@@ -81,13 +81,11 @@ Die Adresse ist überall optional — ohne sie wird gesucht. Die
 Einzelwerkzeuge aus der Analyse:
 
 ```powershell
-python scan.py 15                 # roher Scan
 python connect.py                 # GATT ansehen
-python listen.py '' 120           # DUML mitschneiden
-python guided.py '' 10            # geführt zuordnen
+python listen.py '' 120           # eigenen Rohmitschnitt aufzeichnen
 python pair.py <Adresse>          # koppeln für HID (Adresse nötig)
 python hidwin.py                  # HID-Struktur ansehen
-python hidlisten.py               # HID-Reports mitlesen
+python sendtest.py                # prüfen, ob Senden wirkt (SCHREIBT!)
 ```
 
 ---
@@ -1099,7 +1097,14 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 > Scans — fremde Geräte aus der Nachbarschaft samt Adressen und Signalstärke.
 > Alle Adressen in den verbleibenden Dateien sind Platzhalter.
 >
-> *Der Übersicht halber entfernt:* die großen Rohmitschnitte
+> *Der Übersicht halber entfernt:* die Mess- und Einmalwerkzeuge
+> `scan.py` (von `bleutil.py` abgelöst), `guided.py` und `orient.py`
+> (durchzuklickende Messläufe), `hidlisten.py` (von `om6.py` abgelöst) sowie
+> `rawinput.py`, das nie ausgeführt wurde. Wo diese Skripte unten im Text
+> erwähnt werden, beschreiben sie, **wie** gemessen wurde — das Protokoll
+> bleibt nachvollziehbar, auch ohne die Werkzeuge selbst.
+>
+> Ebenfalls entfernt: die großen Rohmitschnitte
 > (`capture.log`, `orient_raw.tsv`, `sendtest_raw.tsv`) und die daraus
 > erzeugten Auswertungen (`analysis.txt`, `timeline.txt`,
 > `connect_output.txt`) samt der Skripte, die nur diese auswerten
@@ -1112,21 +1117,17 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 
 | Datei | Zweck |
 |---|---|
-| `scan.py` | 15-s-Scan, sammelt Advertisements, markiert DJI-Kandidaten. Rein passiv. |
 | `connect.py` | Verbindet und listet Services/Characteristics/Descriptors. Nur lesend. |
 | `listen.py` | Abonniert `FFF4` + `FFF3`, protokolliert Frames mit DUML-Deutung. |
-| `guided.py` | Geführter Mitschnitt, 16 Schritte per ENTER. Schreibt sofort nach `guided_raw.tsv`. Auswertung auch nachträglich: `--analyze`. |
 | `analyze.py` | Periodizität und Payload-Varianz je `cmd_set`/`cmd`. |
 | `timeline.py` | Zeitachse aller Abweichungen vom Ruhewert. |
 | **`om6.py`** | **Referenzimplementierung: beide Kanäle vereint, gemeinsamer Event-Strom. Bibliothek und Demo.** |
 | **`handy-app.md`** | **Was auf Android/iOS übertragbar ist und was nicht — Zusammenfassung für eine eigene Handy-App.** |
-| **`rawinput.py`** | **RawInput mit `RIDEV_NOLEGACY`, soll Windows' Eigenbedienung unterdrücken. Geschrieben, noch nicht getestet.** |
 | **`control.py`** | **Baut Steuerbefehle samt beider Prüfsummen. `python control.py` rechnet die Prüfsummen gegen 10100 empfangene Frames nach und zeigt einen Beispielbefehl, ohne zu senden.** |
 | **`sendtest.py`** | **Der erste Sendeversuch: dreht 1 s in die eine, dann 1 s in die andere Richtung und wertet aus, was sich dabei meldet. SCHREIBT an den Gimbal.** |
 | **`sendtest_raw.tsv`** | **Rohdaten dieses Versuchs (Zeit, Phase, Frame).** |
 | **`known_devices.json`** | **Merkt sich gefundene Geräte, damit ein gekoppelter Gimbal auch ohne Advertisement erreichbar bleibt. Wird automatisch angelegt.** |
 | **`bleutil.py`** | **Findet das Gerät auch ohne Advertisement — nötig, sobald es gekoppelt ist.** |
-| **`orient.py`** | **Gezielter Mitschnitt beider Kanäle, findet Zustandsänderungen durch Vergleich mit einer Ruhephase.** |
 | **`gui.py`** | **Kleine Tkinter-GUI: Joystick als Punkt im Kreuz, Tasten leuchten auf, Zoom-Impulse, Akku, Ereignisprotokoll.** |
 
 ### HID / Windows
@@ -1136,7 +1137,6 @@ nicht mehr (während des ersten Mitschnitts waren es 94–96 % und ladend).
 | `pair.py` | Koppelt per `BleakClient.pair()`, prüft danach auf `0x1812`. `--check` nur prüfen, `--unpair` rückgängig. |
 | `hidwin.py` | Enumeriert HID-Geräte über SetupAPI und liest die Reportstruktur aus `hid.dll`. Reines `ctypes`. |
 | `hidparse.py` | Parser für rohe HID Report Descriptors (falls man doch mal an `0x2A4B` kommt). Auch einzeln nutzbar. |
-| `hidlisten.py` | Liest die HID-Input-Reports mit, löst die Bitmaske in Usage-Namen auf. Läuft bis ENTER. |
 
 ### Daten
 

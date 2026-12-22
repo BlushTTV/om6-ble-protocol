@@ -19,17 +19,18 @@
 > Das hier war **ein Test** — ein Versuch, wie weit man dem Gimbal ohne
 > Herstellerunterlagen auf die Finger schauen kann. Es ist bewusst **nicht zu
 > Ende gebracht**: Vieles ist nur an einem einzigen Gerät gemessen, einige
-> Frames sind unentschlüsselt, `rawinput.py` wurde geschrieben, aber nie
-> ausgeführt, und ob irgendetwas davon auf einem zweiten OM 6 genauso
-> aussieht, ist ungeprüft.
+> Frames sind unentschlüsselt, die Windows-Nebenwirkung des Pairings ist
+> ungelöst, und ob irgendetwas davon auf einem zweiten OM 6 genauso aussieht,
+> ist ungeprüft.
 >
 > Was belegt ist, steht als belegt da; was vermutet ist, steht als Vermutung
 > da. Abschnitt 10 in `findings.md` listet, was offen blieb. Wer darauf
 > aufbaut, sollte selbst nachmessen.
 >
 > *This was **a test**, not a finished project — deliberately left incomplete.
-> Measured on a single device, several frames are undecoded, and nothing here
-> was verified against a second OM 6. Claims are marked as measured or as
+> Measured on a single device, several frames are undecoded, the Windows side
+> effect of bonding is unsolved, and nothing here was verified against a second
+> OM 6. Claims are marked as measured or as
 > assumed; section 10 of `findings.en.md` lists what stayed open.*
 
 ---
@@ -100,6 +101,26 @@ gekoppelt ist und deshalb keine Advertisements sendet.
 `guided_raw.tsv` liegt bei, damit sich die Dekodierung nachrechnen lässt:
 `python control.py` prüft die Prüfsummen gegen diese 10100 Frames. Die übrigen
 Rohmitschnitte sind nicht enthalten, ihre Ergebnisse stehen in `findings.md`.
+
+### Die Dateien
+
+| Datei | Wofür |
+|---|---|
+| `om6.py` | die Bibliothek — vereint beide Kanäle zu einem Ereignisstrom |
+| `bleutil.py` | Gerätesuche und Verbindungsauflösung |
+| `hidwin.py` | HID-Zugriff über SetupAPI und `hid.dll` |
+| `control.py` | baut Befehle, rechnet die Prüfsummen nach |
+| `gui.py` | Oberfläche mit Live-Anzeige und Steuerung |
+| `pair.py` | koppeln und entkoppeln — nötig fürs Zoomrad |
+| `hidparse.py` | Report-Deskriptor dekodieren, von `pair.py` gebraucht |
+| `connect.py` | GATT ansehen — erster Schritt bei einem anderen Modell |
+| `listen.py` | eigenen Rohmitschnitt aufzeichnen |
+| `sendtest.py` | prüfen, ob Senden am eigenen Gerät wirkt — **schreibt** |
+| `guided_raw.tsv` | 10100 Frames, Beleg für die Prüfsummen |
+| `hid_caps.txt` | HID-Deskriptor beider Collections |
+
+Die Mess- und Einmalwerkzeuge aus der Analyse sind nicht dabei; was sie
+ergeben haben, steht in `findings.md`.
 
 ### Grundlage
 
@@ -192,6 +213,26 @@ therefore not advertising.
 `guided_raw.tsv` is included so the decoding can be checked:
 `python control.py` verifies the checksums against those 10100 frames. The
 other raw captures are not included; their results are in `findings.en.md`.
+
+### The files
+
+| File | Purpose |
+|---|---|
+| `om6.py` | the library — merges both channels into one event stream |
+| `bleutil.py` | device discovery and connection resolution |
+| `hidwin.py` | HID access via SetupAPI and `hid.dll` |
+| `control.py` | builds commands, recalculates the checksums |
+| `gui.py` | window with live readout and control |
+| `pair.py` | bond and unbond — required for the zoom wheel |
+| `hidparse.py` | decodes the report descriptor, used by `pair.py` |
+| `connect.py` | inspect GATT — first step on a different model |
+| `listen.py` | record your own raw capture |
+| `sendtest.py` | check whether sending works on your unit — **writes** |
+| `guided_raw.tsv` | 10100 frames, the evidence for the checksums |
+| `hid_caps.txt` | HID descriptor of both collections |
+
+The measurement and one-off tools from the analysis are not included; what
+they produced is in `findings.en.md`.
 
 ### Built on
 
